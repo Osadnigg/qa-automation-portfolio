@@ -42,6 +42,10 @@ config.py         URLs and public demo credentials
 
 ## Run locally
 
+**Windows, one click:** double-click `run_tests.bat`. It sets up the environment on first run, shows a menu (all / smoke / UI / UI with browser / API), prints a clear PASSED / FAILED banner and opens the HTML report.
+
+**Any OS, command line:**
+
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows
