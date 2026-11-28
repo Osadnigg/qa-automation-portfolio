@@ -1,13 +1,10 @@
 # QA Automation Portfolio
 
-[![tests](https://github.com/Osadnigg/qa-automation-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/Osadnigg/qa-automation-portfolio/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![pytest](https://img.shields.io/badge/pytest-8-green)
 ![Playwright](https://img.shields.io/badge/Playwright-UI-orange)
-[![Allure Report](https://img.shields.io/badge/Allure-report-ff6b00)](https://osadnigg.github.io/qa-automation-portfolio/)
-[![runner-checks](https://github.com/Osadnigg/qa-automation-portfolio/actions/workflows/runner-checks.yml/badge.svg)](https://github.com/Osadnigg/qa-automation-portfolio/actions/workflows/runner-checks.yml)
 
-UI and API test automation in Python: **pytest + Playwright + requests**, Page Object Model, fixtures, parametrization, parallel runs, CI on every push with an **[Allure report on GitHub Pages](https://osadnigg.github.io/qa-automation-portfolio/)**, plus **QA Test Runner**, a desktop app for running and debugging the suite.
+UI and API test automation in Python: **pytest + Playwright + requests**, Page Object Model, fixtures, parametrization, parallel runs, Allure reporting, GitHub Actions workflows, plus **QA Test Runner**, a desktop app for running and debugging the suite.
 
 **QA documentation:** [Test plan](docs/test-plan.md) · [Test cases](docs/test-cases.md) · [Bug reports](docs/bug-reports.md) · [Runner architecture](docs/runner-architecture.md)
 
@@ -36,12 +33,12 @@ pip install -r requirements.txt -r requirements-gui.txt
 python -m qa_runner
 ```
 
-The runner has its own 40 tests (`pytest runner_tests -o addopts=`), run on Windows and Ubuntu in the `runner-checks` workflow. Details: [docs/runner-architecture.md](docs/runner-architecture.md).
+The runner has its own 40 tests (`pytest runner_tests -o addopts=`), with a `runner-checks` GitHub Actions workflow for Windows and Ubuntu. Details: [docs/runner-architecture.md](docs/runner-architecture.md).
 
 ## Reporting
 
-- **Allure** (published after every push to `main`): tests grouped by epic and feature, severity, each step of the test, API request and response bodies, a full-page screenshot when a UI test fails, trend across the last runs.
-- **pytest-html**: single-file report, saved locally to `reports/report.html` and as a CI artifact.
+- **Allure** (`allure serve allure-results` locally; the CI workflow can publish it to GitHub Pages): tests grouped by epic and feature, severity, each step of the test, API request and response bodies, a full-page screenshot when a UI test fails, trend across the last runs.
+- **pytest-html**: single-file report, saved locally to `reports/report.html` (and as an artifact in CI).
 
 ## What is tested
 
@@ -76,7 +73,7 @@ config.py         URLs and public demo credentials
 docs/             test plan, test cases, bug reports, runner architecture, screenshots
 qa_runner/        QA Test Runner desktop app (PySide6) + pytest event plugin
 runner_tests/     tests of the runner itself
-.github/workflows CI: parallel run on push, Allure report to GitHub Pages
+.github/workflows CI: parallel test run, Allure report to GitHub Pages, runner checks
 run_tests.bat     one-click console runner (Windows)
 launch_gui.bat    one-click QA Test Runner (Windows)
 ```
