@@ -5,10 +5,38 @@
 ![pytest](https://img.shields.io/badge/pytest-8-green)
 ![Playwright](https://img.shields.io/badge/Playwright-UI-orange)
 [![Allure Report](https://img.shields.io/badge/Allure-report-ff6b00)](https://osadnigg.github.io/qa-automation-portfolio/)
+[![runner-checks](https://github.com/Osadnigg/qa-automation-portfolio/actions/workflows/runner-checks.yml/badge.svg)](https://github.com/Osadnigg/qa-automation-portfolio/actions/workflows/runner-checks.yml)
 
-UI and API test automation in Python: **pytest + Playwright + requests**, Page Object Model, fixtures, parametrization, parallel runs, CI on every push with an **[Allure report on GitHub Pages](https://osadnigg.github.io/qa-automation-portfolio/)**.
+UI and API test automation in Python: **pytest + Playwright + requests**, Page Object Model, fixtures, parametrization, parallel runs, CI on every push with an **[Allure report on GitHub Pages](https://osadnigg.github.io/qa-automation-portfolio/)**, plus **QA Test Runner**, a desktop app for running and debugging the suite.
 
-**QA documentation:** [Test plan](docs/test-plan.md) · [Test cases](docs/test-cases.md) · [Bug reports](docs/bug-reports.md)
+**QA documentation:** [Test plan](docs/test-plan.md) · [Test cases](docs/test-cases.md) · [Bug reports](docs/bug-reports.md) · [Runner architecture](docs/runner-architecture.md)
+
+## QA Test Runner (desktop GUI)
+
+![QA Test Runner](docs/media/runner-overview.png)
+
+A PySide6 app on top of the same pytest suite. pytest runs in a separate process; a small pytest plugin streams structured events (JSON Lines), so results are exact, not parsed from console text.
+
+- **Test explorer** from real pytest collection: folders, files, parametrized cases, presets All / Smoke / UI / API, search, custom selection
+- **Live run**: progress, passed / failed / skipped counters, current test, live log; headless or headed Chromium
+- **Failure inspection**: traceback per phase (setup / call / teardown), captured output, Playwright screenshot and trace (opens the Trace Viewer)
+- **Stop** after the current test, or force stop of the pytest + browser process tree
+- **History** of every run with its own HTML report, log and artifacts; **rerun failed** from any past run
+
+| Failure details | Run history |
+|---|---|
+| ![failure](docs/media/runner-failure.png) | ![history](docs/media/runner-history.png) |
+
+The failure screenshot uses a temporary, intentionally failing demo test; it is not part of the suite.
+
+**Start:** double-click `launch_gui.bat` (first start installs everything), or:
+
+```bash
+pip install -r requirements.txt -r requirements-gui.txt
+python -m qa_runner
+```
+
+The runner has its own 40 tests (`pytest runner_tests -o addopts=`), run on Windows and Ubuntu in the `runner-checks` workflow. Details: [docs/runner-architecture.md](docs/runner-architecture.md).
 
 ## Reporting
 
@@ -45,9 +73,12 @@ tests/ui/         UI tests
 tests/api/        API tests
 conftest.py       fixtures (logged-in user, API client, token, booking with cleanup), screenshot on failure
 config.py         URLs and public demo credentials
-docs/             test plan, test cases, bug reports
+docs/             test plan, test cases, bug reports, runner architecture, screenshots
+qa_runner/        QA Test Runner desktop app (PySide6) + pytest event plugin
+runner_tests/     tests of the runner itself
 .github/workflows CI: parallel run on push, Allure report to GitHub Pages
-run_tests.bat     one-click Windows runner
+run_tests.bat     one-click console runner (Windows)
+launch_gui.bat    one-click QA Test Runner (Windows)
 ```
 
 ## Run locally

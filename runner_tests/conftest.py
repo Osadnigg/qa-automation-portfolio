@@ -75,3 +75,13 @@ def run_plugin(tmp_path):
         return proc.returncode, state, reader
 
     return _run
+
+
+@pytest.fixture(scope="session")
+def qapp():
+    """One QApplication (offscreen) for every Qt test in the session."""
+    pytest.importorskip("PySide6")
+    os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+    from PySide6.QtWidgets import QApplication
+
+    return QApplication.instance() or QApplication([])

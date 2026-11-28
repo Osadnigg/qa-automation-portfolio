@@ -7,7 +7,7 @@ import pytest
 pytest.importorskip("PySide6")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-from PySide6.QtCore import QCoreApplication, QEventLoop, QTimer  # noqa: E402
+from PySide6.QtCore import QEventLoop, QTimer  # noqa: E402
 
 from qa_runner import aggregation as agg  # noqa: E402
 from qa_runner import commands, history  # noqa: E402
@@ -25,11 +25,6 @@ def test_b():
 def test_c():
     time.sleep(0.6)
 '''
-
-
-@pytest.fixture(scope="module")
-def qapp():
-    return QCoreApplication.instance() or QCoreApplication([])
 
 
 @pytest.fixture
