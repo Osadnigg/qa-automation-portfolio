@@ -7,7 +7,8 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]  # folder that contains qa_runner/
+REPO_ROOT = PACKAGE_ROOT  # project whose tests are run; overridable in runner tests
 TEST_ROOT = "tests"
 PRESETS = {"all": None, "smoke": "smoke", "ui": "ui", "api": "api"}
 
@@ -44,6 +45,7 @@ def build_env() -> dict[str, str]:
     env.pop("PYTEST_ADDOPTS", None)
     env["PYTHONUNBUFFERED"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
+    env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(PACKAGE_ROOT), env.get("PYTHONPATH")]))
     return env
 
 

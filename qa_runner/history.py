@@ -19,8 +19,8 @@ def new_run_id() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + secrets.token_hex(4)
 
 
-def create_run_dir(run_id: str, root: Path = RUNS_DIR) -> Path:
-    path = root / run_id
+def create_run_dir(run_id: str, root: Path | None = None) -> Path:
+    path = (root or RUNS_DIR) / run_id
     path.mkdir(parents=True, exist_ok=False)
     return path
 
@@ -38,8 +38,9 @@ def read_json(path: Path) -> dict | None:
         return None
 
 
-def list_runs(root: Path = RUNS_DIR) -> list[dict]:
+def list_runs(root: Path | None = None) -> list[dict]:
     """Newest first. Each entry: manifest fields + summary (or None if incomplete)."""
+    root = root or RUNS_DIR
     if not root.exists():
         return []
     runs = []
@@ -52,14 +53,16 @@ def list_runs(root: Path = RUNS_DIR) -> list[dict]:
     return runs
 
 
-def delete_run(run_id: str, root: Path = RUNS_DIR) -> None:
+def delete_run(run_id: str, root: Path | None = None) -> None:
+    root = root or RUNS_DIR
     target = (root / run_id).resolve()
     if target.parent != root.resolve() or not target.is_dir():
         raise ValueError(f"refusing to delete {target}")
     shutil.rmtree(target)
 
 
-def runs_size_bytes(root: Path = RUNS_DIR) -> int:
+def runs_size_bytes(root: Path | None = None) -> int:
+    root = root or RUNS_DIR
     if not root.exists():
         return 0
     return sum(f.stat().st_size for f in root.rglob("*") if f.is_file())
