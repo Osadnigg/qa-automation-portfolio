@@ -1,11 +1,13 @@
+import allure
 import pytest
 
 from config import API_PASSWORD, API_USER
 
-pytestmark = pytest.mark.api
+pytestmark = [pytest.mark.api, allure.epic("API"), allure.feature("Auth")]
 
 
 @pytest.mark.smoke
+@allure.severity(allure.severity_level.CRITICAL)
 def test_auth_returns_token(api):
     response = api.auth(API_USER, API_PASSWORD)
 

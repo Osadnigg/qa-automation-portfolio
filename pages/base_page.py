@@ -1,3 +1,4 @@
+import allure
 from playwright.sync_api import Locator, Page
 
 from config import UI_BASE_URL as BASE_URL
@@ -12,7 +13,8 @@ class BasePage:
         self.page = page
 
     def open(self):
-        self.page.goto(BASE_URL + self.path)
+        with allure.step(f"Open {self.path}"):
+            self.page.goto(BASE_URL + self.path)
         return self
 
     def by_test(self, value: str) -> Locator:

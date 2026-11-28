@@ -1,9 +1,11 @@
+import allure
 import pytest
 
-pytestmark = pytest.mark.api
+pytestmark = [pytest.mark.api, allure.epic("API"), allure.feature("Booking")]
 
 
 @pytest.mark.smoke
+@allure.severity(allure.severity_level.CRITICAL)
 def test_create_booking(api, token, booking_payload):
     response = api.create(booking_payload)
 

@@ -1,12 +1,14 @@
+import allure
 import pytest
 from playwright.sync_api import expect
 
 from pages.cart_page import CartPage
 
-pytestmark = pytest.mark.ui
+pytestmark = [pytest.mark.ui, allure.epic("UI"), allure.feature("Cart")]
 
 
 @pytest.mark.smoke
+@allure.severity(allure.severity_level.CRITICAL)
 def test_add_item_updates_badge(inventory):
     inventory.add_to_cart("sauce-labs-backpack")
 

@@ -4,8 +4,16 @@
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![pytest](https://img.shields.io/badge/pytest-8-green)
 ![Playwright](https://img.shields.io/badge/Playwright-UI-orange)
+[![Allure Report](https://img.shields.io/badge/Allure-report-ff6b00)](https://osadnigg.github.io/qa-automation-portfolio/)
 
-UI and API test automation in Python: **pytest + Playwright + requests**, Page Object Model, fixtures, parametrization, CI on every push with an HTML report.
+UI and API test automation in Python: **pytest + Playwright + requests**, Page Object Model, fixtures, parametrization, parallel runs, CI on every push with an **[Allure report on GitHub Pages](https://osadnigg.github.io/qa-automation-portfolio/)**.
+
+**QA documentation:** [Test plan](docs/test-plan.md) · [Test cases](docs/test-cases.md) · [Bug reports](docs/bug-reports.md)
+
+## Reporting
+
+- **Allure** (published after every push to `main`): tests grouped by epic and feature, severity, each step of the test, API request and response bodies, a full-page screenshot when a UI test fails, trend across the last runs.
+- **pytest-html**: single-file report, saved locally to `reports/report.html` and as a CI artifact.
 
 ## What is tested
 
@@ -35,9 +43,11 @@ pages/            Page Objects (BasePage, Login, Inventory, Cart, Checkout)
 api/              BookerClient: thin wrapper over the REST API
 tests/ui/         UI tests
 tests/api/        API tests
-conftest.py       fixtures: logged-in user, API client, token, booking with cleanup
+conftest.py       fixtures (logged-in user, API client, token, booking with cleanup), screenshot on failure
 config.py         URLs and public demo credentials
-.github/workflows CI: runs all tests on push and uploads the HTML report
+docs/             test plan, test cases, bug reports
+.github/workflows CI: parallel run on push, Allure report to GitHub Pages
+run_tests.bat     one-click Windows runner
 ```
 
 ## Run locally
@@ -57,12 +67,17 @@ pytest                 # all tests, report in reports/report.html
 pytest -m smoke        # critical path only
 pytest -m api          # API only
 pytest -m ui --headed  # UI with a visible browser
+pytest -n auto         # parallel, about 2x faster
 ```
+
+To view the Allure report locally, install the [Allure CLI](https://allurereport.org/docs/install/) and run `allure serve allure-results`.
 
 ## Found while testing
 
-- `POST /auth` with bad credentials returns **200** with `{"reason": "Bad credentials"}` instead of 401. The test pins the current behavior and documents it.
-- `DELETE /booking/{id}` returns **201 Created** instead of 200/204.
+- **BUG-01:** `POST /auth` with bad credentials returns **200** with `{"reason": "Bad credentials"}` instead of 401.
+- **BUG-02:** `DELETE /booking/{id}` returns **201 Created** instead of 200/204.
+
+Full reports with steps, severity and priority: [docs/bug-reports.md](docs/bug-reports.md).
 
 ## Author
 

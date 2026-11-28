@@ -1,9 +1,26 @@
+import allure
 import pytest
 
 from api.booker_client import BookerClient
 from config import API_PASSWORD, API_USER, PASSWORD, STANDARD_USER
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
+
+
+# ---------- failure artifacts ----------
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """Attach a full-page screenshot and the URL to Allure when a UI test fails."""
+    outcome = yield
+    report = outcome.get_result()
+    page = item.funcargs.get("page") if hasattr(item, "funcargs") else None
+    if report.when == "call" and report.failed and page is not None:
+        try:
+            allure.attach(page.screenshot(full_page=True), "screenshot on failure", allure.attachment_type.PNG)
+            allure.attach(page.url, "url on failure", allure.attachment_type.URI_LIST)
+        except Exception:  # browser may already be closed; the test result matters more
+            pass
 
 
 # ---------- UI ----------

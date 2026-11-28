@@ -1,3 +1,5 @@
+import allure
+
 from pages.base_page import BasePage
 
 
@@ -20,6 +22,7 @@ class LoginPage(BasePage):
     def error(self):
         return self.by_test("error")
 
+    @allure.step("Log in as '{username}'")
     def login(self, username: str, password: str):
         self.username.fill(username)
         self.password.fill(password)

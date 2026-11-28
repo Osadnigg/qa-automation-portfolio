@@ -16,7 +16,7 @@ echo ==========================================
 echo    QA Automation Portfolio - test runner
 echo ==========================================
 echo.
-echo   1. All tests (UI + API)
+echo   1. All tests (UI + API, parallel)
 echo   2. Smoke (critical path, fastest)
 echo   3. UI only
 echo   4. UI with visible browser
@@ -27,7 +27,7 @@ echo.
 choice /c 1234560 /n /m "Choose: "
 set opt=%errorlevel%
 
-if %opt%==1 set args=
+if %opt%==1 set args=-n auto
 if %opt%==2 set args=-m smoke
 if %opt%==3 set args=-m ui
 if %opt%==4 set args=-m ui --headed

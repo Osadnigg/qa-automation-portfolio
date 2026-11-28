@@ -1,6 +1,7 @@
+import allure
 import pytest
 
-pytestmark = pytest.mark.ui
+pytestmark = [pytest.mark.ui, allure.epic("UI"), allure.feature("Sorting")]
 
 
 @pytest.mark.parametrize(

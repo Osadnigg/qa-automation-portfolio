@@ -1,13 +1,15 @@
+import allure
 import pytest
 from playwright.sync_api import expect
 
 from config import LOCKED_USER, PASSWORD, STANDARD_USER, UI_BASE_URL
 from pages.inventory_page import InventoryPage
 
-pytestmark = pytest.mark.ui
+pytestmark = [pytest.mark.ui, allure.epic("UI"), allure.feature("Login")]
 
 
 @pytest.mark.smoke
+@allure.severity(allure.severity_level.CRITICAL)
 def test_login_success(login_page, page):
     login_page.login(STANDARD_USER, PASSWORD)
 

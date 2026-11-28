@@ -5,6 +5,13 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: write  # push the Allure report to the gh-pages branch
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -21,12 +28,44 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-      - name: Run tests
-        run: pytest
+      - name: Run tests (parallel)
+        id: pytest
+        continue-on-error: true
+        run: pytest -n auto
 
-      - name: Upload HTML report
+      - name: Upload pytest-html report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-report
+          name: pytest-html-report
           path: reports/report.html
+
+      # ---------- Allure report with run history on GitHub Pages ----------
+      - name: Get previous Allure history
+        if: always() && github.ref == 'refs/heads/main'
+        uses: actions/checkout@v4
+        continue-on-error: true
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Build Allure report
+        if: always() && github.ref == 'refs/heads/main'
+        uses: simple-elf/allure-report-action@v1.12
+        with:
+          gh_pages: gh-pages
+          allure_results: allure-results
+          allure_history: allure-history
+          keep_reports: 20
+
+      - name: Publish to GitHub Pages
+        if: always() && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-history
+
+      - name: Fail the job if tests failed
+        if: steps.pytest.outcome == 'failure'
+        run: exit 1
